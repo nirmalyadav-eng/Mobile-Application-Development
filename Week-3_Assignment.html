@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Web Pages</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+ body{font-family:sans-serif;background:#f5f7fa;margin:0}
+ header{background:#2575fc;color:#fff;text-align:center;padding:15px;position:sticky;top:0}
+ .nav-tabs{display:flex;background:#fff;border-bottom:1px solid #ccc}
+ .tab{flex:1;text-align:center;padding:12px;cursor:pointer}
+ .tab.active{border-bottom:3px solid #2575fc;color:#2575fc}
+ .page{display:none;padding:15px}.page.active{display:block}
+ .card{background:#fff;margin:15px 0;padding:15px;border-radius:8px;box-shadow:0 2px 6px #ccc}
+ input,select,textarea,button{width:100%;margin:8px 0;padding:10px}
+ button{background:#2575fc;color:#fff;border:0;border-radius:5px}
+ ul{padding-left:20px}
+</style>
+</head>
+<body>
+<header><h2>Medical Web Pages</h2></header>
+
+<div class="nav-tabs">
+ <div class="tab active" data-page="medical">Appointments</div>
+ <div class="tab" data-page="tips">Health Tips</div>
+ <div class="tab" data-page="fitness">Fitness</div>
+</div>
+
+<div class="container">
+ <!-- Medical Page -->
+ <div id="medical" class="page active">
+  <div class="card">
+   <h3>Book Appointment</h3>
+   <form id="apptForm">
+     <input id="pName" placeholder="Your Name" required>
+     <select id="doc" required>
+       <option value="">Select Doctor</option>
+       <option>Dr. Bipul - Cardiologist</option>
+       <option>Dr. Simon - Dermatologist</option>
+     </select>
+     <input type="date" id="date" required>
+     <textarea id="symptom" placeholder="Symptoms (optional)"></textarea>
+     <button>Book</button>
+   </form>
+   <p id="msg"></p>
+  </div>
+ </div>
+
+ <!-- Health Tips Page -->
+ <div id="tips" class="page">
+  <div class="card">
+   <h3>Daily Health Tips</h3>
+   <p>Follow these simple tips to stay healthy and active:</p>
+   <ul>
+     <li>🥗 Eat a balanced diet rich in fruits and vegetables</li>
+     <li>💧 Drink at least 8 glasses of water daily</li>
+     <li>🏃 Exercise at least 30 minutes a day</li>
+     <li>😴 Maintain 7–8 hours of sleep</li>
+     <li>🧘 Manage stress with meditation or yoga</li>
+   </ul>
+  </div>
+ </div>
+
+ <!-- Fitness Page -->
+ <div id="fitness" class="page">
+  <div class="card">
+   <h3>Log Workout</h3>
+   <input id="ex" placeholder="Exercise">
+   <input id="dur" type="number" placeholder="Duration (min)">
+   <button id="add">Add</button>
+   <ul id="list"></ul>
+  </div>
+ </div>
+</div>
+
+<script>
+$(function(){
+  $(".tab").click(function(){
+    $(".tab,.page").removeClass("active");
+    $(this).addClass("active");$("#"+$(this).data("page")).addClass("active");
+  });
+  $("#apptForm").submit(e=>{
+    e.preventDefault();
+    $("#msg").html(`✅ Appointment booked with <b>${$("#doc").val()}</b> on ${$("#date").val()}.`);
+    e.target.reset();
+  });
+  $("#add").click(()=>{
+    if($("#ex").val()&&$("#dur").val())
+      $("#list").prepend(`<li>${$("#ex").val()} - ${$("#dur").val()} min</li>`);
+    $("#ex,#dur").val('');
+  });
+});
+</script>
+</body>
+</html>
