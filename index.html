@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishi Mitra App</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. Loading Screen -->
+<div id="loading-screen" class="screen active">
+    <div class="krishi-logo">
+        <i class="fas fa-leaf icon"></i>
+        <span class="text">Krishi Mitra</span>
+    </div>
+    <p>Your Farming Partner</p>
+</div>
+
+<!-- 2. Authentication Screen -->
+<div id="auth-screen" class="screen">
+    <header class="container">
+        <div class="krishi-logo small">
+            <i class="fas fa-leaf icon"></i>
+            <span class="text">Krishi Mitra</span>
+        </div>
+    </header>
+
+    <!-- Login Form -->
+    <div id="login-form" class="auth-box">
+        <h3>Login</h3>
+        <input type="text" id="login-id" placeholder="Mobile Number" required>
+        <input type="password" id="login-password" placeholder="Password" required>
+        <button type="button" onclick="handleLogin()">Login</button>
+        <p>Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signup-form" class="auth-box">
+        <h3>Sign Up</h3>
+        <input type="text" id="signup-name" placeholder="Full Name" required>
+        <input type="text" id="signup-number" placeholder="Mobile Number" required>
+        <input type="email" id="signup-email" placeholder="Email (Optional)">
+        <input type="password" id="signup-password" placeholder="Password" required>
+        <input type="password" id="signup-confirm-password" placeholder="Confirm Password" required>
+        <button type="button" onclick="handleSignup()">Sign Up</button>
+        <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+    </div>
+</div>
+
+<!-- 3. OTP Verification Screen -->
+<div id="otp-screen" class="screen">
+    <div class="auth-box">
+        <h3>Verify Mobile Number</h3>
+        <p>Enter the 6-digit OTP sent to your number.</p>
+        <input type="number" id="otp-input" placeholder="123456" maxlength="6" required>
+        <p id="otp-message" class="error-message"></p>
+        <button onclick="verifyOtp()">Verify OTP</button>
+    </div>
+</div>
+
+<!-- 4. Dashboard Screen -->
+<div id="dashboard-screen" class="screen">
+    <div class="header-bar">
+        <div class="krishi-logo small">
+            <i class="fas fa-leaf icon"></i>
+            <span class="text">Krishi Mitra</span>
+        </div>
+        <button onclick="logout()">Logout</button>
+    </div>
+    <div class="container">
+        <h3>Welcome Back, User!</h3>
+        <p>Quick access to what you need.</p>
+        <div class="next-step-card">
+            <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.aSQF0eds8ijh7e-DRhmv-gHaCo%3Fcb%3D12%26pid%3DApi&f=1&ipt=7ae988577c0d1c14c4df1f028d30b67a6f4ba490319218c7b3903cc84ef0146b&ipo=images" alt="Farm Essentials">
+            <div class="next-step-content">
+                <h4>Browse Farm Essentials</h4>
+                <p>Start browsing high-quality seeds and tools for your farm.</p>
+                <button onclick="showScreen('marketplace-screen')">Go to Marketplace <i class="fas fa-shopping-basket"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 5. Marketplace Screen -->
+<div id="marketplace-screen" class="screen">
+    <div class="header-bar">
+        <div class="krishi-logo small">
+            <i class="fas fa-leaf icon"></i>
+            <span class="text">Krishi Mitra</span>
+        </div>
+        <button onclick="showScreen('cart-screen')"><i class="fas fa-shopping-cart"></i> (<span id="cart-count">0</span>)</button>
+    </div>
+    <div class="container">
+        <h3>Farm Essentials</h3>
+        <div id="product-list"></div>
+    </div>
+</div>
+
+<!-- 6. Product Detail Screen -->
+<div id="product-detail-screen" class="screen">
+    <div class="header-bar">
+        <button onclick="showScreen('marketplace-screen')"><i class="fas fa-arrow-left"></i></button>
+        <h2>Product Details</h2>
+        <div style="width: 50px;"></div>
+    </div>
+    <div class="container" id="product-detail-container"></div>
+</div>
+
+<!-- 7. Cart Screen -->
+<div id="cart-screen" class="screen">
+    <div class="header-bar">
+        <button onclick="showScreen('marketplace-screen')"><i class="fas fa-arrow-left"></i></button>
+        <h2>Your Cart</h2>
+        <div style="width: 50px;"></div>
+    </div>
+    <div class="container">
+        <div id="cart-items-list"></div>
+        <div id="cart-summary" class="cart-summary"></div>
+        <button id="checkout-btn" onclick="navigateToCheckout()">Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- 8. Checkout Screen -->
+<div id="checkout-screen" class="screen">
+    <div class="header-bar">
+        <button onclick="showScreen('cart-screen')"><i class="fas fa-arrow-left"></i></button>
+        <h2>Checkout</h2>
+        <div style="width: 50px;"></div>
+    </div>
+    <div class="container">
+        <form onsubmit="event.preventDefault(); placeOrder();">
+            <div class="checkout-section">
+                <h4>Shipping Address</h4>
+                <input type="text" id="checkout-name" placeholder="Full Name" required>
+                <input type="text" id="checkout-phone" placeholder="Phone Number" required>
+                <input type="text" id="checkout-address" placeholder="Street Address, City" required>
+            </div>
+            <div class="checkout-section">
+                <h4>Payment Method</h4>
+                <div class="payment-option">
+                    <input type="radio" name="payment" id="payment-esewa" value="eSewa" checked>
+                    <label for="payment-esewa">eSewa (Simulated)</label>
+                </div>
+            </div>
+            <div class="checkout-section">
+                <h4>Order Total</h4>
+                <div>Subtotal: <span id="checkout-subtotal">Rs. 0.00</span></div>
+                <div>Shipping: <span>Rs. 150.00</span></div>
+                <h3>Total: <span id="checkout-total">Rs. 0.00</span></h3>
+            </div>
+            <button type="submit">Pay & Place Order</button>
+        </form>
+    </div>
+</div>
+
+<!-- 9. Order Confirmation Screen -->
+<div id="confirmation-screen" class="screen">
+    <i class="fas fa-check-circle confirm-icon"></i>
+    <h3>Order Placed Successfully!</h3>
+    <p>Thank you for shopping with Krishi Mitra.</p>
+    <div class="container" id="confirmation-details">
+        <p>Order ID: <span id="conf-order-id">#KM123456</span></p>
+        <p>Payment Status: Paid (eSewa)</p>
+        <p>Total Amount: <span id="conf-total-amount">Rs. 0.00</span></p>
+    </div>
+    <button onclick="showScreen('dashboard-screen')">Go to Dashboard</button>
+</div>
+
+<!-- Navigation -->
+<nav class="nav-bar hidden" id="mobile-nav">
+    <button onclick="showScreen('dashboard-screen')"><i class="fas fa-home"></i> Home</button>
+    <button onclick="showScreen('marketplace-screen')"><i class="fas fa-store"></i> Shop</button>
+    <button onclick="showScreen('cart-screen')"><i class="fas fa-shopping-cart"></i> Cart</button>
+    <button onclick="console.log('Profile Page TBD')"><i class="fas fa-user"></i> Profile</button>
+</nav>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
